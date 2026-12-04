@@ -18,7 +18,7 @@ import {
 } from "@nestjs/swagger";
 import { WatchesService } from "./watches.service.js";
 
-type Body = Record<string, unknown>;
+type WatchBody = Record<string, unknown>;
 
 @ApiTags("watches")
 @ApiBearerAuth()
@@ -37,7 +37,7 @@ export class WatchesController {
 	@HttpCode(201)
 	@ApiOperation({ summary: "Create a watch" })
 	@ApiCreatedResponse({ description: "Watch created" })
-	create(@Body() body: Body): Promise<unknown> {
+	create(@Body() body: WatchBody): Promise<unknown> {
 		return this.watches.create(body);
 	}
 
@@ -47,7 +47,7 @@ export class WatchesController {
 		description:
 			"Authoring loop: render the URL, extract the state with the model, and return it with cost and evidence sizes.",
 	})
-	test(@Body() body: Body): Promise<unknown> {
+	test(@Body() body: WatchBody): Promise<unknown> {
 		return this.watches.test(body);
 	}
 
@@ -59,7 +59,7 @@ export class WatchesController {
 
 	@Patch(":id")
 	@ApiOperation({ summary: "Update a watch" })
-	update(@Param("id") id: string, @Body() body: Body): Promise<unknown> {
+	update(@Param("id") id: string, @Body() body: WatchBody): Promise<unknown> {
 		return this.watches.update(id, body);
 	}
 
