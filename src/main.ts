@@ -31,12 +31,20 @@ async function bootstrap() {
 		.build();
 	const document = SwaggerModule.createDocument(app, config);
 	SwaggerModule.setup("docs", app, document);
-	app.getHttpAdapter().getInstance().get("/openapi.json", (_req: unknown, res: { json: (v: unknown) => void }) => {
-		res.json(document);
-	});
+	app
+		.getHttpAdapter()
+		.getInstance()
+		.get(
+			"/openapi.json",
+			(_req: unknown, res: { json: (v: unknown) => void }) => {
+				res.json(document);
+			}
+		);
 
 	// Loopback by default so the API is not reachable from the LAN. Set
 	// BACKDASH_HOST=0.0.0.0 to expose it deliberately (e.g. a container/proxy).
+
+	console.log(`Starting on port ${process.env.PORT ?? 3000}`);
 	await app.listen(
 		process.env.PORT ?? 3000,
 		process.env.BACKDASH_HOST ?? "127.0.0.1"
